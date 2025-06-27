@@ -23,15 +23,15 @@
         :data="data"
         :columns="COLUMNS"
         :row-key="rowKey"
-        vertical-align="top"
         :hover="true"
+        :bordered="false"
         :pagination="pagination"
         :selected-row-keys="selectedRowKeys"
         :loading="dataLoading"
-        :header-affixed-top="headerAffixedTop"
         @page-change="rehandlePageChange"
         @change="rehandleChange"
         @select-change="(value: (string | number)[]) => rehandleSelectChange(value)"
+        class="table-box"
       >
         <template #status="{ row }">
           <t-tag v-if="row.status === CONTRACT_STATUS.FAIL" theme="danger" variant="light">
@@ -111,7 +111,7 @@ const COLUMNS: PrimaryTableCol<TableRowData>[] = [
     align: 'left',
     width: 320,
     colKey: 'name',
-    fixed: 'left',
+    // fixed: 'left',
   },
   { title: t('pages.listBase.contractStatus'), colKey: 'status', width: 160 },
   {
@@ -244,6 +244,13 @@ const headerAffixedTop = computed(
 );
 </script>
 <style lang="less" scoped>
+.table-box {
+  border: 1px solid #efeff5;
+  border-bottom-left-radius: 6px;
+  border-bottom-right-radius: 6px;
+  overflow: hidden;
+}
+
 .payment-col {
   display: flex;
 
