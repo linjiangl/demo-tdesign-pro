@@ -11,7 +11,7 @@
         :hover="hover"
         :pagination="pagination"
         :loading="dataLoading"
-        :header-affixed-top="headerAffixedTop"
+
         @page-change="rehandlePageChange"
         @change="rehandleChange"
       >
