@@ -1,7 +1,7 @@
 <template>
-  <t-card class="search-box">
+  <t-card size="small" class="search-box">
     <t-collapse v-model="activeNames" :bordered="false" >
-      <t-collapse-panel value="search" header="搜索">        
+      <t-collapse-panel value="search" header="搜索">
         <t-form
           ref="form"
           :data="formData"
@@ -15,7 +15,7 @@
               clearable
             />
           </t-form-item>
-          
+
           <t-form-item label="状态" name="status">
             <t-select
               v-model="formData.status"
@@ -27,7 +27,7 @@
               <t-option label="禁用" value="inactive" />
             </t-select>
           </t-form-item>
-          
+
           <t-form-item label="商品名" name="productName">
             <t-input
               v-model="formData.productName"
@@ -35,17 +35,17 @@
               clearable
             />
           </t-form-item>
-          
+
           <t-form-item>
             <t-space>
               <t-button theme="primary" @click="handleSearch">
-                <template #icon>    
+                <template #icon>
                   <t-icon name="search" size="14px" />
                 </template>
                 搜索
               </t-button>
               <t-button theme="default" @click="handleReset">
-                <template #icon>    
+                <template #icon>
                   <t-icon name="refresh" size="14px" />
                 </template>
                 重置
@@ -106,17 +106,17 @@ const handleReset = () => {
   :deep(.t-collapse) {
     border: none;
   }
-  
+
   :deep(.t-collapse-panel) {
     background: #ffffff;
   }
-  
+
   :deep(.t-collapse-panel__header) {
     padding-left: 0;
     background: #ffffff;
     border: none;
   }
-  
+
   :deep(.t-collapse-panel__content) {
     padding-left: 0;
     background: #ffffff;

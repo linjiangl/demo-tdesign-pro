@@ -1,66 +1,69 @@
 <template>
-  <SearchForm />
+  <div class="table-container">
+    <SearchForm />
 
-  <t-card title="合同列表">
-    <t-table
-      :data="data"
-      :columns="COLUMNS"
-      :row-key="rowKey"
-      :vertical-align="verticalAlign"
-      :hover="hover"
-      :pagination="pagination"
-      :loading="dataLoading"
-      :header-affixed-top="headerAffixedTop"
-      @page-change="rehandlePageChange"
-      @change="rehandleChange"
-    >
-      <template #status="{ row }">
-        <t-tag v-if="row.status === CONTRACT_STATUS.FAIL" theme="danger" variant="light">
-          {{ t('components.commonTable.contractStatusEnum.fail') }}
-        </t-tag>
-        <t-tag v-if="row.status === CONTRACT_STATUS.AUDIT_PENDING" theme="warning" variant="light">
-          {{ t('components.commonTable.contractStatusEnum.audit') }}
-        </t-tag>
-        <t-tag v-if="row.status === CONTRACT_STATUS.EXEC_PENDING" theme="warning" variant="light">
-          {{ t('components.commonTable.contractStatusEnum.pending') }}
-        </t-tag>
-        <t-tag v-if="row.status === CONTRACT_STATUS.EXECUTING" theme="success" variant="light">
-          {{ t('components.commonTable.contractStatusEnum.executing') }}
-        </t-tag>
-        <t-tag v-if="row.status === CONTRACT_STATUS.FINISH" theme="success" variant="light">
-          {{ t('components.commonTable.contractStatusEnum.finish') }}
-        </t-tag>
-      </template>
-      <template #contractType="{ row }">
-        <p v-if="row.contractType === CONTRACT_TYPES.MAIN">{{ t('pages.listBase.contractStatusEnum.fail') }}</p>
-        <p v-if="row.contractType === CONTRACT_TYPES.SUB">{{ t('pages.listBase.contractStatusEnum.audit') }}</p>
-        <p v-if="row.contractType === CONTRACT_TYPES.SUPPLEMENT">
-          {{ t('pages.listBase.contractStatusEnum.pending') }}
-        </p>
-      </template>
-      <template #paymentType="{ row }">
-        <div v-if="row.paymentType === CONTRACT_PAYMENT_TYPES.PAYMENT" class="payment-col">
-          {{ t('pages.listBase.pay') }}<trend class="dashboard-item-trend" type="up" />
-        </div>
-        <div v-if="row.paymentType === CONTRACT_PAYMENT_TYPES.RECEIPT" class="payment-col">
-          {{ t('pages.listBase.receive') }}<trend class="dashboard-item-trend" type="down" />
-        </div>
-      </template>
-      <template #op="slotProps">
-        <t-space>
-          <t-link theme="primary" @click="handleClickDetail()"> {{ t('pages.listBase.detail') }}</t-link>
-          <t-link theme="danger" @click="handleClickDelete(slotProps)"> {{ t('pages.listBase.delete') }}</t-link>
-        </t-space>
-      </template>
-    </t-table>
-    <t-dialog
-      v-model:visible="confirmVisible"
-      header="确认删除当前所选合同？"
-      :body="confirmBody"
-      :on-cancel="onCancel"
-      @confirm="onConfirmDelete"
-    />
-  </t-card>
+    <t-card title="合同列表">
+      <t-table
+        :data="data"
+        :columns="COLUMNS"
+        :row-key="rowKey"
+        :vertical-align="verticalAlign"
+        :hover="hover"
+        :pagination="pagination"
+        :loading="dataLoading"
+        :header-affixed-top="headerAffixedTop"
+        @page-change="rehandlePageChange"
+        @change="rehandleChange"
+      >
+        <template #status="{ row }">
+          <t-tag v-if="row.status === CONTRACT_STATUS.FAIL" theme="danger" variant="light">
+            {{ t('components.commonTable.contractStatusEnum.fail') }}
+          </t-tag>
+          <t-tag v-if="row.status === CONTRACT_STATUS.AUDIT_PENDING" theme="warning" variant="light">
+            {{ t('components.commonTable.contractStatusEnum.audit') }}
+          </t-tag>
+          <t-tag v-if="row.status === CONTRACT_STATUS.EXEC_PENDING" theme="warning" variant="light">
+            {{ t('components.commonTable.contractStatusEnum.pending') }}
+          </t-tag>
+          <t-tag v-if="row.status === CONTRACT_STATUS.EXECUTING" theme="success" variant="light">
+            {{ t('components.commonTable.contractStatusEnum.executing') }}
+          </t-tag>
+          <t-tag v-if="row.status === CONTRACT_STATUS.FINISH" theme="success" variant="light">
+            {{ t('components.commonTable.contractStatusEnum.finish') }}
+          </t-tag>
+        </template>
+        <template #contractType="{ row }">
+          <p v-if="row.contractType === CONTRACT_TYPES.MAIN">{{ t('pages.listBase.contractStatusEnum.fail') }}</p>
+          <p v-if="row.contractType === CONTRACT_TYPES.SUB">{{ t('pages.listBase.contractStatusEnum.audit') }}</p>
+          <p v-if="row.contractType === CONTRACT_TYPES.SUPPLEMENT">
+            {{ t('pages.listBase.contractStatusEnum.pending') }}
+          </p>
+        </template>
+        <template #paymentType="{ row }">
+          <div v-if="row.paymentType === CONTRACT_PAYMENT_TYPES.PAYMENT" class="payment-col">
+            {{ t('pages.listBase.pay') }}<trend class="dashboard-item-trend" type="up" />
+          </div>
+          <div v-if="row.paymentType === CONTRACT_PAYMENT_TYPES.RECEIPT" class="payment-col">
+            {{ t('pages.listBase.receive') }}<trend class="dashboard-item-trend" type="down" />
+          </div>
+        </template>
+        <template #op="slotProps">
+          <t-space>
+            <t-link theme="primary" @click="handleClickDetail()"> {{ t('pages.listBase.detail') }}</t-link>
+            <t-link theme="danger" @click="handleClickDelete(slotProps)"> {{ t('pages.listBase.delete') }}</t-link>
+          </t-space>
+        </template>
+      </t-table>
+      <t-dialog
+        v-model:visible="confirmVisible"
+        header="确认删除当前所选合同？"
+        :body="confirmBody"
+        :on-cancel="onCancel"
+        @confirm="onConfirmDelete"
+      />
+    </t-card>
+  </div>
+
 </template>
 <script setup lang="ts">
 import type { PageInfo, PrimaryTableCol, TableRowData } from 'tdesign-vue-next';
@@ -294,17 +297,9 @@ const headerAffixedTop = computed(
 );
 </script>
 <style lang="less" scoped>
-.list-common-table {
-  background-color: var(--td-bg-color-container);
-  padding: var(--td-comp-paddingTB-xxl) var(--td-comp-paddingLR-xxl);
-  border-radius: var(--td-radius-medium);
-
-  .table-container {
-    margin-top: var(--td-comp-margin-xxl);
-  }
+.table-container {
+  margin-left: var(--td-comp-margin-s);
 }
-
-
 
 .payment-col {
   display: flex;

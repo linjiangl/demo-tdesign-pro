@@ -7,6 +7,7 @@ import router from './router';
 import { store } from './store';
 import i18n from './locales';
 
+import 'virtual:uno.css'
 import 'tdesign-vue-next/es/style/index.css';
 import '@/style/index.less';
 import './permission';
