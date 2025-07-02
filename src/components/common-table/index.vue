@@ -1,126 +1,66 @@
 <template>
-  <div class="list-common-table">
-    <t-form :data="formData" :label-width="80" colon @reset="onReset" @submit="onSubmit">
-      <t-row>
-        <t-col :span="10">
-          <t-row :gutter="[24, 24]">
-            <t-col :span="4">
-              <t-form-item :label="t('components.commonTable.contractName')" name="name">
-                <t-input
-                  v-model="formData.name"
-                  class="form-item-content"
-                  type="search"
-                  :placeholder="t('components.commonTable.contractNamePlaceholder')"
-                  :style="{ minWidth: '134px' }"
-                />
-              </t-form-item>
-            </t-col>
-            <t-col :span="4">
-              <t-form-item :label="t('components.commonTable.contractStatus')" name="status">
-                <t-select
-                  v-model="formData.status"
-                  class="form-item-content"
-                  :options="CONTRACT_STATUS_OPTIONS"
-                  :placeholder="t('components.commonTable.contractStatusPlaceholder')"
-                  clearable
-                />
-              </t-form-item>
-            </t-col>
-            <t-col :span="4">
-              <t-form-item :label="t('components.commonTable.contractNum')" name="no">
-                <t-input
-                  v-model="formData.no"
-                  class="form-item-content"
-                  :placeholder="t('components.commonTable.contractNumPlaceholder')"
-                  :style="{ minWidth: '134px' }"
-                />
-              </t-form-item>
-            </t-col>
-            <t-col :span="4">
-              <t-form-item :label="t('components.commonTable.contractType')" name="type">
-                <t-select
-                  v-model="formData.type"
-                  style="display: inline-block"
-                  class="form-item-content"
-                  :options="CONTRACT_TYPE_OPTIONS"
-                  :placeholder="t('components.commonTable.contractTypePlaceholder')"
-                  clearable
-                />
-              </t-form-item>
-            </t-col>
-          </t-row>
-        </t-col>
+  <SearchForm />
 
-        <t-col :span="2" class="operation-container">
-          <t-button theme="primary" type="submit" :style="{ marginLeft: 'var(--td-comp-margin-s)' }">
-            {{ t('components.commonTable.query') }}
-          </t-button>
-          <t-button type="reset" variant="base" theme="default"> {{ t('components.commonTable.reset') }} </t-button>
-        </t-col>
-      </t-row>
-    </t-form>
-
-    <div class="table-container">
-      <t-table
-        :data="data"
-        :columns="COLUMNS"
-        :row-key="rowKey"
-        :vertical-align="verticalAlign"
-        :hover="hover"
-        :pagination="pagination"
-        :loading="dataLoading"
-        :header-affixed-top="headerAffixedTop"
-        @page-change="rehandlePageChange"
-        @change="rehandleChange"
-      >
-        <template #status="{ row }">
-          <t-tag v-if="row.status === CONTRACT_STATUS.FAIL" theme="danger" variant="light">
-            {{ t('components.commonTable.contractStatusEnum.fail') }}
-          </t-tag>
-          <t-tag v-if="row.status === CONTRACT_STATUS.AUDIT_PENDING" theme="warning" variant="light">
-            {{ t('components.commonTable.contractStatusEnum.audit') }}
-          </t-tag>
-          <t-tag v-if="row.status === CONTRACT_STATUS.EXEC_PENDING" theme="warning" variant="light">
-            {{ t('components.commonTable.contractStatusEnum.pending') }}
-          </t-tag>
-          <t-tag v-if="row.status === CONTRACT_STATUS.EXECUTING" theme="success" variant="light">
-            {{ t('components.commonTable.contractStatusEnum.executing') }}
-          </t-tag>
-          <t-tag v-if="row.status === CONTRACT_STATUS.FINISH" theme="success" variant="light">
-            {{ t('components.commonTable.contractStatusEnum.finish') }}
-          </t-tag>
-        </template>
-        <template #contractType="{ row }">
-          <p v-if="row.contractType === CONTRACT_TYPES.MAIN">{{ t('pages.listBase.contractStatusEnum.fail') }}</p>
-          <p v-if="row.contractType === CONTRACT_TYPES.SUB">{{ t('pages.listBase.contractStatusEnum.audit') }}</p>
-          <p v-if="row.contractType === CONTRACT_TYPES.SUPPLEMENT">
-            {{ t('pages.listBase.contractStatusEnum.pending') }}
-          </p>
-        </template>
-        <template #paymentType="{ row }">
-          <div v-if="row.paymentType === CONTRACT_PAYMENT_TYPES.PAYMENT" class="payment-col">
-            {{ t('pages.listBase.pay') }}<trend class="dashboard-item-trend" type="up" />
-          </div>
-          <div v-if="row.paymentType === CONTRACT_PAYMENT_TYPES.RECEIPT" class="payment-col">
-            {{ t('pages.listBase.receive') }}<trend class="dashboard-item-trend" type="down" />
-          </div>
-        </template>
-        <template #op="slotProps">
-          <t-space>
-            <t-link theme="primary" @click="handleClickDetail()"> {{ t('pages.listBase.detail') }}</t-link>
-            <t-link theme="danger" @click="handleClickDelete(slotProps)"> {{ t('pages.listBase.delete') }}</t-link>
-          </t-space>
-        </template>
-      </t-table>
-      <t-dialog
-        v-model:visible="confirmVisible"
-        header="确认删除当前所选合同？"
-        :body="confirmBody"
-        :on-cancel="onCancel"
-        @confirm="onConfirmDelete"
-      />
-    </div>
-  </div>
+  <t-card title="合同列表">
+    <t-table
+      :data="data"
+      :columns="COLUMNS"
+      :row-key="rowKey"
+      :vertical-align="verticalAlign"
+      :hover="hover"
+      :pagination="pagination"
+      :loading="dataLoading"
+      :header-affixed-top="headerAffixedTop"
+      @page-change="rehandlePageChange"
+      @change="rehandleChange"
+    >
+      <template #status="{ row }">
+        <t-tag v-if="row.status === CONTRACT_STATUS.FAIL" theme="danger" variant="light">
+          {{ t('components.commonTable.contractStatusEnum.fail') }}
+        </t-tag>
+        <t-tag v-if="row.status === CONTRACT_STATUS.AUDIT_PENDING" theme="warning" variant="light">
+          {{ t('components.commonTable.contractStatusEnum.audit') }}
+        </t-tag>
+        <t-tag v-if="row.status === CONTRACT_STATUS.EXEC_PENDING" theme="warning" variant="light">
+          {{ t('components.commonTable.contractStatusEnum.pending') }}
+        </t-tag>
+        <t-tag v-if="row.status === CONTRACT_STATUS.EXECUTING" theme="success" variant="light">
+          {{ t('components.commonTable.contractStatusEnum.executing') }}
+        </t-tag>
+        <t-tag v-if="row.status === CONTRACT_STATUS.FINISH" theme="success" variant="light">
+          {{ t('components.commonTable.contractStatusEnum.finish') }}
+        </t-tag>
+      </template>
+      <template #contractType="{ row }">
+        <p v-if="row.contractType === CONTRACT_TYPES.MAIN">{{ t('pages.listBase.contractStatusEnum.fail') }}</p>
+        <p v-if="row.contractType === CONTRACT_TYPES.SUB">{{ t('pages.listBase.contractStatusEnum.audit') }}</p>
+        <p v-if="row.contractType === CONTRACT_TYPES.SUPPLEMENT">
+          {{ t('pages.listBase.contractStatusEnum.pending') }}
+        </p>
+      </template>
+      <template #paymentType="{ row }">
+        <div v-if="row.paymentType === CONTRACT_PAYMENT_TYPES.PAYMENT" class="payment-col">
+          {{ t('pages.listBase.pay') }}<trend class="dashboard-item-trend" type="up" />
+        </div>
+        <div v-if="row.paymentType === CONTRACT_PAYMENT_TYPES.RECEIPT" class="payment-col">
+          {{ t('pages.listBase.receive') }}<trend class="dashboard-item-trend" type="down" />
+        </div>
+      </template>
+      <template #op="slotProps">
+        <t-space>
+          <t-link theme="primary" @click="handleClickDetail()"> {{ t('pages.listBase.detail') }}</t-link>
+          <t-link theme="danger" @click="handleClickDelete(slotProps)"> {{ t('pages.listBase.delete') }}</t-link>
+        </t-space>
+      </template>
+    </t-table>
+    <t-dialog
+      v-model:visible="confirmVisible"
+      header="确认删除当前所选合同？"
+      :body="confirmBody"
+      :on-cancel="onCancel"
+      @confirm="onConfirmDelete"
+    />
+  </t-card>
 </template>
 <script setup lang="ts">
 import type { PageInfo, PrimaryTableCol, TableRowData } from 'tdesign-vue-next';
@@ -129,6 +69,7 @@ import { computed, onMounted, ref } from 'vue';
 import { useRouter } from 'vue-router';
 
 import { getList } from '@/api/list';
+import SearchForm from '@/components/search-form/index.vue';
 import Trend from '@/components/trend/index.vue';
 import { prefix } from '@/config/global';
 import { CONTRACT_PAYMENT_TYPES, CONTRACT_STATUS, CONTRACT_TYPES } from '@/constants';
@@ -138,7 +79,15 @@ import { useSettingStore } from '@/store';
 interface FormData {
   name: string;
   no: string;
-  status?: number;
+  status?: number | undefined;
+  type: string;
+}
+
+interface SearchFormData {
+  [key: string]: any;
+  name: string;
+  no: string;
+  status?: number | undefined;
   type: string;
 }
 
@@ -157,6 +106,43 @@ const CONTRACT_TYPE_OPTIONS = [
   { value: CONTRACT_TYPES.MAIN, label: t('components.commonTable.contractTypeEnum.main') },
   { value: CONTRACT_TYPES.SUB, label: t('components.commonTable.contractTypeEnum.sub') },
   { value: CONTRACT_TYPES.SUPPLEMENT, label: t('components.commonTable.contractTypeEnum.supplement') },
+];
+
+// 搜索表单字段配置
+const searchFields = [
+  {
+    name: 'name',
+    label: t('components.commonTable.contractName'),
+    type: 'input' as const,
+    inputType: 'search' as const,
+    placeholder: t('components.commonTable.contractNamePlaceholder'),
+    style: { minWidth: '134px' },
+    span: 4,
+  },
+  {
+    name: 'status',
+    label: t('components.commonTable.contractStatus'),
+    type: 'select' as const,
+    placeholder: t('components.commonTable.contractStatusPlaceholder'),
+    options: CONTRACT_STATUS_OPTIONS,
+    span: 4,
+  },
+  {
+    name: 'no',
+    label: t('components.commonTable.contractNum'),
+    type: 'input' as const,
+    placeholder: t('components.commonTable.contractNumPlaceholder'),
+    style: { minWidth: '134px' },
+    span: 4,
+  },
+  {
+    name: 'type',
+    label: t('components.commonTable.contractType'),
+    type: 'select' as const,
+    placeholder: t('components.commonTable.contractTypePlaceholder'),
+    options: CONTRACT_TYPE_OPTIONS,
+    span: 4,
+  },
 ];
 const COLUMNS: PrimaryTableCol[] = [
   {
@@ -201,13 +187,14 @@ const COLUMNS: PrimaryTableCol[] = [
   },
 ];
 
-const searchForm = {
+const searchForm: SearchFormData = {
   name: '',
   no: '',
   type: '',
+  status: undefined,
 };
 
-const formData = ref<FormData>({ ...searchForm });
+const currentFormData = ref<SearchFormData>({ ...searchForm });
 const rowKey = 'index';
 const verticalAlign = 'top' as const;
 const hover = true;
@@ -272,16 +259,24 @@ const handleClickDelete = (slot: { row: { rowIndex: number } }) => {
   deleteIdx.value = slot.row.rowIndex;
   confirmVisible.value = true;
 };
-const onReset = (val: unknown) => {
-  console.log(val);
+const onReset = (data: Record<string, any>) => {
+  console.log('重置表单:', data);
+  currentFormData.value = { ...currentFormData.value, ...data };
+};
+
+const onSubmit = (data: Record<string, any>) => {
+  console.log('提交表单:', data);
+  currentFormData.value = { ...currentFormData.value, ...data };
+  // 这里可以触发数据查询
+  fetchData();
+};
+
+const onFormChange = (data: Record<string, any>) => {
+  currentFormData.value = { ...currentFormData.value, ...data };
 };
 
 const handleClickDetail = () => {
   router.push('/detail/base');
-};
-const onSubmit = (val: unknown) => {
-  console.log(val);
-  console.log(formData.value);
 };
 const rehandlePageChange = (pageInfo: PageInfo, newDataSource: TableRowData[]) => {
   console.log('分页变化', pageInfo, newDataSource);
@@ -309,22 +304,7 @@ const headerAffixedTop = computed(
   }
 }
 
-.form-item-content {
-  width: 100%;
-}
 
-.operation-container {
-  display: flex;
-  justify-content: flex-end;
-  align-items: center;
-
-  .expand {
-    .t-button__text {
-      display: flex;
-      align-items: center;
-    }
-  }
-}
 
 .payment-col {
   display: flex;
