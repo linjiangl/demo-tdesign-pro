@@ -29,7 +29,7 @@ const { getComponentsLocale, locale } = useLocale();
 
   .t-table__header {
     th {
-      background-color: #f8f8f8;
+      background-color: var(--td-gray-color-1);
       font-weight: 600;
       font-size: 14px;
       color: #333;
