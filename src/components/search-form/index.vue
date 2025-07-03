@@ -6,6 +6,7 @@
           ref="form"
           :data="formData"
           label-width="80px"
+          label-align="top"
           layout="inline"
         >
           <t-form-item label="用户名" name="username" >
@@ -36,7 +37,7 @@
             />
           </t-form-item>
 
-          <t-form-item>
+          <t-form-item label="&nbsp;">
             <t-space>
               <t-button theme="primary" @click="handleSearch">
                 <template #icon>
@@ -124,5 +125,9 @@ const handleReset = () => {
 
   :deep(.t-collapse-panel__body) {
     border: none;
+  }
+
+  :deep(.t-collapse-panel__wrapper .t-collapse-panel__content) {
+    padding-top: 0;
   }
 </style>
