@@ -218,5 +218,19 @@ const complete = () => {
 };
 </script>
 <style lang="less" scoped>
-@import './index.less';
+.form-step-container {
+  background-color: var(--td-bg-color-container);
+  padding: var(--td-comp-paddingTB-xxl) var(--td-comp-paddingLR-xxl);
+  border-radius: var(--td-radius-medium);
+
+}
+
+.rule-tips {
+  margin-top: var(--td-comp-margin-xxxl);
+}
+
+.step-form {
+  margin-top: var(--td-comp-margin-xxxl);
+}
+
 </style>
